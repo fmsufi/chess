@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chess Spy - Profile Your Next Opponent</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-typography">
+    :root {
+      --vintage-font: 'Special Elite', system-ui, serif;
+      --body-font: 'Inter', sans-serif;
+    }
+    .font-vintage { font-family: var(--vintage-font); }
+    .font-body { font-family: var(--body-font); }
+    
+    .weathered-text {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+<style data-purpose="custom-layout">
+    body {
+      background-color: #0c141d;
+      color: #e2e8f0;
+      font-family: var(--body-font);
+    }
+    
+    .blueprint-bg {
+      background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+      background-size: 40px 40px;
+    }
+
+    .parchment-texture {
+      background-color: #e8dcc4;
+      background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), inset 0 0 50px rgba(0,0,0,0.1);
+      border: 1px solid #c4b494;
+    }
+
+    .manila-folder {
+      background-color: #dfceab;
+      background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+      border-radius: 0 20px 20px 20px;
+      position: relative;
+    }
+
+    .folder-tab {
+      position: absolute;
+      top: -30px;
+      left: 0;
+      height: 31px;
+      width: 200px;
+      background-color: #dfceab;
+      clip-path: polygon(0% 100%, 15% 0%, 85% 0%, 100% 100%);
+    }
+
+    .red-stamp {
+      border: 3px double #b91c1c;
+      color: #b91c1c;
+      font-family: var(--vintage-font);
+      transform: rotate(-5deg);
+      padding: 2px 8px;
+      display: inline-block;
+      text-transform: uppercase;
+      font-weight: bold;
+      opacity: 0.8;
+    }
+
+    .dashed-border-btn {
+      border: 2px dashed #d1b48c;
+      color: #d1b48c;
+      transition: all 0.3s ease;
+    }
+    .dashed-border-btn:hover {
+      background: rgba(209, 180, 140, 0.1);
+    }
+
+    .chess-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      aspect-ratio: 1 / 1;
+    }
+    .chess-square-light { background-color: #eeddbb; }
+    .chess-square-dark { background-color: #9c8468; }
+  </style>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'chess-dark': '#0c141d',
+            'chess-accent': '#d1b48c',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="blueprint-bg">
+<!-- BEGIN: MainHeader -->
+<header class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between" data-purpose="site-header">
+<div class="flex items-center gap-3">
+<img alt="Chess Spy Logo" class="w-10 h-10 object-contain" src="chesslogo.png"/>
+<span class="font-vintage text-2xl tracking-tighter uppercase font-bold text-gray-200">Chess Spy</span>
+</div>
+<nav class="flex items-center gap-10">
+<a class="text-sm font-medium text-gray-400 hover:text-white transition-colors" href="#">How it works</a>
+<a class="text-sm font-medium text-gray-400 hover:text-white transition-colors" href="#">About</a>
+<button class="dashed-border-btn px-6 py-2 text-sm font-vintage">Sign in</button>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<section class="max-w-7xl mx-auto px-6 pt-12 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" data-purpose="hero-section">
+<div class="relative">
+<!-- Glow effect behind hero image -->
+<div class="absolute -inset-4 bg-blue-500/10 blur-3xl rounded-full"></div>
+<img alt="Detective investigating chessboard" class="relative z-10 w-full h-auto drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV6b9LzgE_0hagROWc9h2MgsI5UV1tqrSa3gokjwLr2DncZ0K-5Lt2MXKe4LPN1ZfgJ_xEoS0aOOIZ5woEmqwfmGbHBjvaeSyKFb-oHEXVHLrYiWH-gNTDxkw5hj7izPBxYpZAkcxV_JmKJrh-Wr9qrPGCvlF6FKDGujL2c3u0Z8NMic9fWyJZHSuO-oAvJBYboajI6KCjYfTrOA89QPEGLHeqZ3vOqXjCGSpuLQ0RAsjjVJPVYJQJw7BDk_3GpuaI650aBAjNwVY"/>
+</div>
+<div class="text-center lg:text-left">
+<h1 class="font-vintage text-7xl md:text-8xl leading-tight text-white weathered-text mb-4">
+        Chess Spy
+      </h1>
+<p class="font-vintage text-xl md:text-2xl text-gray-300 italic max-w-lg mx-auto lg:mx-0">
+        Profile your next opponent before they make a move.
+      </p>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: Banner -->
+<div class="w-full bg-[#dfceab] py-4 shadow-xl border-y border-[#b4a07d] mb-16 relative overflow-hidden" data-purpose="announcement-banner">
+<div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+<div class="text-3xl font-vintage font-bold text-zinc-900 tracking-wider">
+        KNOW THEIR MOVES. STAY AHEAD.
+      </div>
+<div class="red-stamp text-xl border-4">CONFIDENTIAL</div>
+</div>
+</div>
+<!-- END: Banner -->
+<!-- BEGIN: SearchSection -->
+<section class="max-w-6xl mx-auto px-6 pb-24" data-purpose="search-interface">
+<div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-8 items-center">
+<!-- Search By Player -->
+<div class="parchment-texture p-8 rounded-sm min-h-[480px] flex flex-col items-center">
+<h2 class="font-vintage text-3xl text-zinc-900 mb-6 uppercase font-bold">Search By Player</h2>
+<div class="w-full relative mb-4">
+<input class="w-full bg-white/50 border-zinc-400 p-4 font-body text-zinc-800 focus:ring-zinc-500 focus:border-zinc-500 rounded-sm" placeholder="Enter Player Name or FIDE ID" type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-zinc-600">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<p class="text-zinc-600 text-sm mb-12 italic font-medium">We'll dig up every game we can find on them</p>
+<div class="text-center w-full">
+<span class="font-vintage text-sm text-zinc-800 block mb-4 font-bold tracking-widest uppercase">Popular Examples</span>
+<div class="flex flex-wrap justify-center gap-2 mb-4">
+<button class="border border-zinc-400 px-3 py-1 rounded text-sm text-zinc-800 hover:bg-zinc-200">Carlsen</button>
+<button class="border border-zinc-400 px-3 py-1 rounded text-sm text-zinc-800 hover:bg-zinc-200">Nakamura</button>
+<button class="border border-zinc-400 px-3 py-1 rounded text-sm text-zinc-800 hover:bg-zinc-200">Firouzja</button>
+</div>
+<div class="flex flex-wrap justify-center gap-2">
+<button class="border border-zinc-400 px-3 py-1 rounded text-sm text-zinc-800 hover:bg-zinc-200">1503014</button>
+<button class="border border-zinc-400 px-3 py-1 rounded text-sm text-zinc-800 hover:bg-zinc-200">12345678</button>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="font-vintage text-2xl font-bold text-chess-accent">OR</div>
+<!-- Search By Position -->
+<div class="parchment-texture p-8 rounded-sm min-h-[480px] flex flex-col items-center">
+<h2 class="font-vintage text-3xl text-zinc-900 mb-6 uppercase font-bold">Search By Position</h2>
+<div class="w-full flex gap-4 mb-6">
+<div class="w-2/3">
+<img alt="Interactive Chess Board" class="w-full border-4 border-zinc-800 shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvzUj0Q3uL9T5ddknzLQBEpi_wH_kYeRk7XzRbI_jn9-0gMCyzG_yO6Kgks2Fh68OMiV84d3xFSs-NhrVDjfA8tL8rVGI809McG2X68t9jzReNoxzIU8VP8ic9r8IDoyoekZ2qYKj1TvSglaL8amTFleaD8t7UMcPYYcZ5vS3JLySA49xqFq8TVKNXRtt5Y26fX-X7gNNbyMD7xcNAig6m9PVlPxIshYySwnI-1u7MouND-kxeegNjSbNHG0VTKkcn5_DZ7Bulyb8"/>
+</div>
+<div class="w-1/3 flex flex-col gap-2">
+<span class="text-xs font-bold text-zinc-800 uppercase">Side to move</span>
+<div class="flex rounded-md overflow-hidden border border-zinc-400">
+<button class="bg-white text-zinc-900 text-xs py-2 flex-1 font-bold">White</button>
+<button class="bg-zinc-800 text-white text-xs py-2 flex-1 font-bold">Black</button>
+</div>
+<div class="flex gap-2 mt-2">
+<button class="bg-zinc-300 text-zinc-800 text-xs py-1 flex-1 font-bold border border-zinc-400">Undo</button>
+<button class="bg-zinc-300 text-zinc-800 text-xs py-1 flex-1 font-bold border border-zinc-400">Reset</button>
+</div>
+<div class="mt-4">
+<span class="text-xs font-bold text-zinc-800 uppercase">FEN (optional)</span>
+<input class="w-full text-xs p-2 bg-white/50 border-zinc-400 rounded-sm mt-1" placeholder="FEN" type="text"/>
+</div>
+</div>
+</div>
+<button class="w-full bg-zinc-800 text-white py-3 px-6 rounded-sm font-vintage flex items-center justify-center gap-2 hover:bg-zinc-900 transition-colors uppercase">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Search This Position
+        </button>
+</div>
+</div>
+</section>
+<!-- END: SearchSection -->
+<!-- BEGIN: CaseFileSection -->
+<section class="max-w-6xl mx-auto px-6 pb-24" data-purpose="results-section">
+<div class="manila-folder p-10 shadow-2xl">
+<div class="folder-tab">
+<span class="absolute top-1 left-8 text-[10px] font-bold text-zinc-700">Chess Spy</span>
+</div>
+<div class="flex justify-between items-start mb-8 border-b-2 border-zinc-400 pb-6">
+<div>
+<h2 class="font-vintage text-4xl text-zinc-900 font-bold uppercase tracking-tight">Case File: Target Dossier</h2>
+<p class="text-zinc-600 mt-2 font-medium italic">Full PGN, player stats, openings, and tendencies in every dossier.</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="red-stamp text-2xl px-4 py-1">TOP SECRET</div>
+<div class="red-stamp text-sm opacity-60">WE FIND. YOU WIN.</div>
+</div>
+</div>
+<!-- Result Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body text-zinc-800">
+<thead>
+<tr class="border-b border-zinc-400 text-xs font-bold uppercase tracking-wider">
+<th class="py-3 px-4">White</th>
+<th class="py-3 px-4">Black</th>
+<th class="py-3 px-4">Date</th>
+<th class="py-3 px-4">Opening / Moves (Preview)</th>
+<th class="py-3 px-4 text-center">PGN</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-zinc-300/50 hover:bg-white/20">
+<td class="py-4 px-4 flex items-center gap-2">🇺🇸 Carlsen</td>
+<td class="py-4 px-4">🇺🇸 Nakamura</td>
+<td class="py-4 px-4">2024.2023</td>
+<td class="py-4 px-4">Sicilian Defense: Najdorf</td>
+<td class="py-4 px-4 text-center"><button class="text-zinc-600 hover:text-zinc-900">📥</button></td>
+</tr>
+<tr class="border-b border-zinc-300/50 hover:bg-white/20">
+<td class="py-4 px-4 flex items-center gap-2">🇪🇸 Nakamura</td>
+<td class="py-4 px-4">🇪🇸 Carlsen</td>
+<td class="py-4 px-4">2024.2023</td>
+<td class="py-4 px-4">Sicilian Defense: Najdorf</td>
+<td class="py-4 px-4 text-center"><button class="text-zinc-600 hover:text-zinc-900">📥</button></td>
+</tr>
+<tr class="border-b border-zinc-300/50 hover:bg-white/20">
+<td class="py-4 px-4 flex items-center gap-2">🇷🇺 Firouzja</td>
+<td class="py-4 px-4">🇷🇺 Nakamura</td>
+<td class="py-4 px-4">2024.2023</td>
+<td class="py-4 px-4">Sicilian Defense: Najdorf</td>
+<td class="py-4 px-4 text-center"><button class="text-zinc-600 hover:text-zinc-900">📥</button></td>
+</tr>
+<tr class="border-b border-zinc-300/50 hover:bg-white/20">
+<td class="py-4 px-4 flex items-center gap-2">🇩🇪 Nakamura</td>
+<td class="py-4 px-4">🇩🇪 Carlsen</td>
+<td class="py-4 px-4">2024.2023</td>
+<td class="py-4 px-4">Sicilian Defense: Najdorf</td>
+<td class="py-4 px-4 text-center"><button class="text-zinc-600 hover:text-zinc-900">📥</button></td>
+</tr>
+<tr class="border-b border-zinc-300/50 hover:bg-white/20">
+<td class="py-4 px-4 flex items-center gap-2">🇮🇹 Carlsen</td>
+<td class="py-4 px-4">🇮🇹 Firouzja</td>
+<td class="py-4 px-4">2024.2024</td>
+<td class="py-4 px-4">Sicilian Defense: Najdorf</td>
+<td class="py-4 px-4 text-center"><button class="text-zinc-600 hover:text-zinc-900">📥</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- END: CaseFileSection -->
+<!-- BEGIN: HowItWorks -->
+<section class="max-w-6xl mx-auto px-6 pb-32" data-purpose="how-it-works">
+<h2 class="font-vintage text-4xl text-center text-white mb-20 weathered-text">How It Works</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+<div class="text-center group">
+<div class="mb-8 flex justify-center">
+<img alt="Step 1 Icon" class="w-32 h-32 object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr22k--qiUB7Ov69ROHRVWeS1Tr5r3_LfA2r4_PPoF5wp4GccamMlD4k2NM0IZrnngWFKgYBnDJKpg8LB5bdlEfywZx7adyyzE7RmVrRs9fWzUh6LXd__FMIJyg3lTJHNoysYFG_Agn2snfwUDkpQFru0D7y1vhFHHvLPcHir1PEB6-_CRrVsiyzd1u94lPdoWcq7q8Lr1nPeXsGfuzuxMLI6O1MWqb5ugh3iKY0omdtQOvDuTxljsEvCeE1CX8_9wrXhBiFpz0Qk"/>
+</div>
+<h3 class="font-vintage text-2xl text-gray-100 mb-2 uppercase">1. Name The Target</h3>
+<p class="text-gray-400">Search a player or set a position.</p>
+</div>
+<div class="text-center group">
+<div class="mb-8 flex justify-center">
+<img alt="Step 2 Icon" class="w-32 h-32 object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP6QFoSxYWvFxwIJEuo_PGMiY8CegqpRAK2SrgxT7uHIf30T1iV-o9WwykpEsujbzkobyyFPAtmY3v1rdoniBcDqWFIaEnevnKxrO1gwUqjEybc6Um8qrZw4S9Ka41p1FvM4q5wbcfyLdoiFfvjWCDuP0HykV55TE_XRAP6Tr0J7RAj1Y3T5xz9IqWyGSF2y0gxKZWTad2iR3MANCrUNHlzznbM05WVUpCf9HXdoE23ibtwXfuXhHvjzDPk5m4I058NBZo4PcYpQA"/>
+</div>
+<h3 class="font-vintage text-2xl text-gray-100 mb-2 uppercase">2. We Investigate</h3>
+<p class="text-gray-400">Our engine crawls the web for PGN files. We leave no stone unturned.</p>
+</div>
+<div class="text-center group">
+<div class="mb-8 flex justify-center">
+<img alt="Step 3 Icon" class="w-32 h-32 object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZqp52dAhpolUNE5SWYgKoCWygWQwu6OEQ2GxyTdaCeqNDXr8OUKLEretIk-b_aVIw7OzVp7CGVOXaJU6rpswwsYqi_uBkgTuls720ISE_zUq8mZKc4og8r7C0h08gdVjuWmE-es_QSdggFf_I9Er1gV2yRfC9Q8fddbLmpnyCO21e_0SGcrZNcffYM2UR6-BGZ01CtvqPya-dEhEZdkKsTJewFjzjExaAsj7Jw71xkV9XqR832NemiQexHNZsxNOJj125Ig0eQaE"/>
+</div>
+<h3 class="font-vintage text-2xl text-gray-100 mb-2 uppercase">3. Read The Dossier</h3>
+<p class="text-gray-400">Get every game, openings, and tendencies.</p>
+</div>
+</div>
+</section>
+<!-- END: HowItWorks -->
+<!-- BEGIN: Footer -->
+<footer class="border-t border-white/10 bg-black/40 pt-16 pb-10" data-purpose="site-footer">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-center md:items-end gap-12">
+<div class="flex items-center gap-3">
+<img alt="Chess Spy Footer Graphic" class="h-24 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEvqKsZECHJUJC799vtgI4zQkbgPlDN9EKIfF02gxkzSTsWkqWqx6U9yHIcuHbx7w1bFwammilSNQrdC5IoDRt34a483laS2iwFhNRunLpTpDO4kn6r5uw1v2iqQptJIDfZsOAU1Jk8t8JvgT6UaULe3MGf023jcs0FeI0pwQw-ocYo2IMDAly1nW5ie_DaPlC4CkgvtfgT_hXrQ3wxjRZNinKmVg36aOAPhZre_5HujuF4SlVVboQOd0zO2S2AY9h43mFRBhjKvw"/>
+<div class="flex items-center gap-2">
+<img alt="Logo" class="w-8 h-8 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpvlIUpLfogHraaZ1NozxPW5okdQEpsDwy5ds42x5GUDY1IcZg_uL7gVHPHnVRL2MqXX645H6QCwhtJAycB_kPg_y8dKqW0D55v28zifrjjVX1dRAd3LmeL2DUZPeGLFxsduvEboyW8v6INBmnNmq6x6hENE3pCnYRVxjbwk3AwzpMgGXKbc4Fm3xQ1j5Shbk2BVSbacgd-UVBefCaz-nGfn3o88G9e5CUC4L_P0muk5XOJZTk3dOe4XYFaJbJnKVggdtauvCjxVs"/>
+<span class="font-vintage text-xl text-gray-400">ChessSpy</span>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-end gap-4">
+<div class="red-stamp text-xl opacity-40 mb-2 border-2">CLASSIFIED</div>
+<nav class="flex gap-6 text-sm text-gray-500 mb-4">
+<a class="hover:text-white transition-colors" href="#">About</a>
+<a class="hover:text-white transition-colors" href="#">Contact</a>
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+</nav>
+<p class="text-xs text-gray-600">© 2024 ChessSpy. All rights reserved.</p>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+</body></html>
